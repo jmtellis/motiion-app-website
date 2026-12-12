@@ -1,4 +1,6 @@
-import Link from "next/link";
+import { PurchaseConfirmation } from "@/components/billing/PurchaseConfirmation";
+import { CheckPurchaseAgain } from "@/components/billing/CheckPurchaseAgain";
+import { projectsCreateHref } from "@/lib/talent-buyers/projects-hub-constants";
 import { SignOutButton } from "@/components/talent-buyers/dashboard/SignOutButton";
 import { redirect } from "next/navigation";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
@@ -38,14 +40,17 @@ export default async function IndustryCheckoutSuccessPage({ searchParams }: Page
   } catch (cause) {
     error = cause instanceof Error ? cause.message : "Could not verify checkout. Please retry.";
   }
-  return <main className="mx-auto flex min-h-[75dvh] w-full max-w-xl flex-col justify-center gap-5 px-6 py-16 text-[var(--ui-text)]">
-    <p className="text-sm font-semibold text-[var(--ui-accent)]">Industry Pro</p>
-    <h1 className="text-3xl font-semibold tracking-tight">{active ? "Your Pro workspace is ready" : "Checking your subscription"}</h1>
-    {active ? <p className="text-[var(--ui-muted)]">Your subscription is verified and Pro tools are available.{trialEnds ? ` Your trial runs until ${new Intl.DateTimeFormat("en-US", { dateStyle:"long",timeZone:"UTC" }).format(new Date(trialEnds))}. Manage or cancel it in billing settings.` : ""}</p>
-      : <div className="ui-notice" data-tone={error ? "error" : undefined} role="status">{error ?? "Your payment provider is still confirming access. Refresh this page in a moment; you won’t be charged again."}</div>}
-    <div className="flex flex-wrap gap-3">
-      {active ? <Link href="/projects" className="ui-button">Go to projects</Link> : <form action="/payments/industry-success" method="get">{sessionId ? <input type="hidden" name="session_id" value={sessionId} /> : null}<button className="ui-button" type="submit">Check again</button></form>}
-      {wrongAccount ? <SignOutButton className="ui-button ui-button--secondary" returnTo={`/payments/industry-success?session_id=${encodeURIComponent(sessionId ?? "")}`} label="Sign in with another account" /> : <Link href="/dashboard/settings?section=billing" className="ui-button ui-button--secondary">Manage billing</Link>}
-    </div>
-  </main>;
+  return <PurchaseConfirmation
+    ready={active}
+    plan="Industry Pro"
+    title={active ? "Your Pro workspace is ready" : wrongAccount ? "Let’s find the right account" : "Checking your subscription"}
+    description={active ? "Thanks for choosing Motiion. Your Pro tools are ready for your next project." : wrongAccount ? "Sign in with the account used at checkout to see your purchase." : error ? "We couldn’t verify your subscription yet. Check again or review billing before making another purchase." : "Your payment is still being confirmed. Checking again won’t charge you twice."}
+    highlight={active ? "Industry Pro access is active" : undefined}
+    detail={active ? "Create projects, bring your team together and manage casting and schedules in one place." : undefined}
+    note={active ? trialEnds ? `Your trial runs until ${new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "UTC" }).format(new Date(trialEnds))}. Manage your plan in billing.` : "Manage your subscription in billing settings." : undefined}
+    href={active ? projectsCreateHref() : undefined}
+    action="Start a project"
+  >
+    {!active && (wrongAccount ? <SignOutButton className="purchase-confirmation__primary" returnTo={`/payments/industry-success?session_id=${encodeURIComponent(sessionId ?? "")}`} label="Sign in with another account" /> : <CheckPurchaseAgain />)}
+  </PurchaseConfirmation>;
 }

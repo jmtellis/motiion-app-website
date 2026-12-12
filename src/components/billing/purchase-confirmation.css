@@ -1,0 +1,76 @@
+.purchase-confirmation { min-height: 100dvh; background: #111; color: #f5f5f5; padding: 36px 24px 64px; font-family: var(--font-geist-sans), sans-serif; }
+.purchase-confirmation__content { max-width: 800px; margin: auto; text-align: center; animation: purchase-enter 380ms ease-out both; }
+.purchase-confirmation__status { display: inline-flex; gap: 8px; align-items: center; color: #9be4cb; font-size: 13px; font-weight: 500; }
+.purchase-confirmation h1 { margin: 18px 0 14px; font-size: clamp(30px, 5vw, 44px); line-height: 1.12; letter-spacing: -.04em; font-weight: 600; text-wrap: balance; }
+.purchase-confirmation__intro { max-width: 490px; margin: 0 auto; color: #aaa; font-size: 16px; line-height: 1.65; text-wrap: pretty; }
+.purchase-confirmation__receipt { margin: 32px auto 24px; padding: 24px; max-width: 500px; text-align: left; border: 1px solid #343434; border-radius: 20px; background: #1a1a1a; }
+.purchase-confirmation__receipt-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 13px; color: #bbb; }
+.purchase-confirmation__badge { color: #9be4cb; background: #20352d; padding: 4px 10px; border-radius: 99px; font-size: 11px; }
+.purchase-confirmation h2 { margin: 22px 0 10px; font-size: 25px; letter-spacing: -.025em; font-weight: 500; }
+.purchase-confirmation__receipt p { color: #aaa; font-size: 14px; line-height: 1.6; }
+.purchase-confirmation__receipt small { display: block; border-top: 1px solid #303030; margin-top: 20px; padding-top: 16px; color: #aaa; font-size: 12px; }
+.purchase-confirmation__actions { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+.purchase-confirmation__primary { display: inline-flex; justify-content: center; align-items: center; gap: 12px; min-height: 48px; padding: 12px 28px; border-radius: 99px; background: #fff; color: #111; font-size: 14px; font-weight: 600; cursor: pointer; }
+.purchase-confirmation__primary:hover { background: #ddd; }
+.purchase-confirmation__primary:disabled { opacity: .6; cursor: wait; }
+.purchase-confirmation a:focus-visible, .purchase-confirmation button:focus-visible { outline: 2px solid #9be4cb; outline-offset: 5px; }
+.purchase-confirmation__overview { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; gap: 40px; margin-top: 32px; }
+.purchase-confirmation__overview .purchase-confirmation__receipt { width: 100%; max-width: none; margin: 0; }
+.purchase-confirmation__steps { display: grid; grid-template-columns: 1fr; gap: 28px; text-align: left; }
+.purchase-confirmation__steps > div { display: grid; grid-template-columns: 20px minmax(0, 1fr); column-gap: 14px; }
+.purchase-confirmation__steps svg { color: #aaa; grid-row: 1 / 3; margin-top: 2px; }
+.purchase-confirmation h3 { font-size: 13px; font-weight: 500; margin-bottom: 6px; }
+.purchase-confirmation__steps p { grid-column: 2; color: #999; font-size: 12px; line-height: 1.6; }
+.purchase-confirmation footer { display: flex; justify-content: center; gap: 16px; margin-top: 36px; color: #aaa; font-size: 12px; }
+.purchase-confirmation footer a:hover { color: white; }
+@keyframes purchase-enter { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .purchase-confirmation__content { animation: none; } }
+@media (max-width: 540px) { .purchase-confirmation { padding: 24px 20px 64px; } .purchase-confirmation__steps { grid-template-columns: 1fr; gap: 22px; } .purchase-confirmation__primary { width: 100%; } }
+
+.purchase-confirmation__status h1 { margin: 0; font: inherit; letter-spacing: normal; }
+
+@media (max-width: 640px) { .purchase-confirmation__overview { grid-template-columns: 1fr; gap: 28px; } }
+
+.purchase-confirmation__overview .purchase-confirmation__steps--vertical { display: flex; flex-direction: column; gap: 28px; border: 0; padding: 0; margin: 0; min-width: 0; }
+.purchase-confirmation__steps--vertical > div { width: 100%; }
+
+html:has(.purchase-confirmation),
+body:has(.purchase-confirmation) {
+  background: #111;
+  overscroll-behavior-y: none;
+}
+
+.purchase-confirmation--ready {
+  --purchase-top-space: max(36px, env(safe-area-inset-top));
+  --purchase-bottom-space: max(48px, env(safe-area-inset-bottom));
+  padding-top: var(--purchase-top-space);
+  padding-bottom: var(--purchase-bottom-space);
+}
+.purchase-confirmation--ready .purchase-confirmation__content {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100%;
+  row-gap: 48px;
+}
+.purchase-confirmation--ready .purchase-confirmation__status { justify-self: center; }
+.purchase-confirmation--ready .purchase-confirmation__overview { align-self: center; margin-top: 0; }
+.purchase-confirmation--ready .purchase-confirmation__actions { margin-top: 0; }
+@media (max-width: 640px) {
+  .purchase-confirmation--ready { --purchase-top-space: max(24px, env(safe-area-inset-top)); }
+  .purchase-confirmation--ready .purchase-confirmation__content { row-gap: 36px; }
+}
+
+/* Keep the document at viewport height; scroll the page only when its content needs it. */
+html:has(.purchase-confirmation--ready),
+body:has(.purchase-confirmation--ready) {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+.purchase-confirmation--ready {
+  box-sizing: border-box;
+  height: 100dvh;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior-y: none;
+}

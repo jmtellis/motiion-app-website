@@ -205,3 +205,37 @@ Removed the visible Profile preview title, header divider and duplicate full-pro
 Moved the upgrade action beneath the banner text, with a full-width centered button so the copy can use the full banner width.
 
 Release validation: all 525 tests pass, TypeScript passes, and diff whitespace checks pass. Changed-file lint reports three existing errors and one existing warning in the public profile client, verified against the previous release; no new lint findings. Browser visual verification remains outstanding. This release includes the accumulated Discover, profile, gesture and mobile workspace improvements above.
+
+### J09 — cohesive post-purchase experience
+
+Implemented plan-aware confirmation for Project Pass, Studio, Production House and legacy Industry Pro. Shows authoritative receipt/capacity state, direct project creation or existing-project continuation, billing access, loading and retry states, and wrong-account recovery. See journey J09 entry for engineering details. Nine focused tests, TypeScript and diff checks pass. Desktop/mobile visual review and a fresh staging payment walkthrough remain open because native browser inspection stalled.
+
+
+### J09 — simplified confirmation hierarchy
+
+Removed the logo, success title/subtext, and secondary footer from the confirmed purchase view at Jay’s request. Order is now Purchase confirmed → plan card → three next-step sections → primary action. Loading/error explanations and recovery links remain in unconfirmed states. Presentation only; billing and entitlement behavior unchanged. TypeScript and diff checks pass; visual review remains outstanding.
+
+
+### J09 — side-by-side confirmation layout
+
+At Jay’s request, the purchase card now sits left of three vertically stacked next-step sections on desktop, with the action below both. Small screens stack the card above the sections. Presentation only; TypeScript and diff checks pass. Visual review remains outstanding.
+
+
+### J09 — verified vertical sections and dark overscroll
+
+Observed the reported three-column layout in Dia despite the updated source CSS. Added an explicit vertical flex modifier, reset obsolete section borders/spacing, and reloaded the page. Visually confirmed the card on the left, three full-width sections stacked on the right, and action underneath. Scoped html/body backgrounds to the confirmation’s #111 and disabled vertical overscroll; upward scrolling showed no white edge. TypeScript and diff checks pass. Mobile/physical trackpad bounce remains unverified.
+
+
+### J09 — viewport spacing
+
+Spread the confirmed purchase layout across the viewport: confirmation at the top, card and vertical next-step sections centered in the remaining space, action near the bottom with safe-area padding. Uses normal-flow grid with a minimum viewport height so small screens can scroll without overlapping content. Verified desktop presentation in Dia; TypeScript and diff checks pass.
+
+
+### J09 — project capability copy
+
+Updated the three confirmation sections to Casting, Confirmations, and Scheduling + messages, with short action-focused descriptions and matching icons. Layout and billing behavior unchanged.
+
+
+### J09 — contain viewport scrolling
+
+Constrained the confirmed purchase screen to a border-box 100dvh scroll container, with its content filling the available inner height instead of separately calculating viewport height. Scoped the document to prevent an additional outer scrollbar. Content can still scroll on small screens when necessary. Desktop screenshot confirms content and action fit; automated scroll gesture verification timed out. Diff checks pass.

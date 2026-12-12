@@ -402,3 +402,43 @@ Profile action refinement: removed non-project Message/Contact entry points, uni
 Discover preview navigation: pauses idle motion, follows manual center changes without remounting its outer panel, and replaces the card arrow with a selected checkmark. Verification in improvements.md.
 
 Discover preview header simplified to a close-only row without a divider; full-profile navigation remains in the body.
+
+### J09 — purchase confirmation and next action, 2026-11-16
+
+Jay reported a white screen after buying a Project Pass and requested a cohesive, reassuring confirmation with relevant actions for each plan. The return route rendered a bare main outside the app shell, with no branded background, receipt summary, or loading screen.
+
+Replaced it with a shared dark confirmation surface using the existing auth emblem, rounded purchase card, restrained entrance (respects reduced motion), and a primary next action. Project Pass shows available unused passes and explains activation/90 days; Studio and Production House show current remaining monthly capacity. Start a project opens the existing create sheet. Assigned passes return to their project. Legacy Industry Pro uses the same presentation. Billing and projects remain secondary navigation.
+
+The existing authenticated Stripe reconciliation and webhook fulfillment remain. After synchronization, the page verifies the exact Stripe purchase through an owner-filtered, RLS-protected receipt read and reads account capacity in parallel. Inactive/revoked/expired receipts cannot produce a ready confirmation. Wrong-account recovery preserves the return URL; failures use safe copy and a disabled/busy retry button. Loading renders a branded status instead of a blank transition. No migration, credential, pricing, or deployment changes.
+
+Validation: nine focused purchase-confirmation/project-billing tests pass (unused/assigned/revoked/expired passes, monthly capacity and full-capacity actions). TypeScript and diff whitespace checks pass. Browser inspection stalled in native Dia; no successful payment walkthrough or desktop/mobile visual verification is claimed. Changes are local only.
+
+
+### J09 — simplified confirmation hierarchy
+
+Removed the logo, success title/subtext, and secondary footer from the confirmed purchase view at Jay’s request. Order is now Purchase confirmed → plan card → three next-step sections → primary action. Loading/error explanations and recovery links remain in unconfirmed states. Presentation only; billing and entitlement behavior unchanged. TypeScript and diff checks pass; visual review remains outstanding.
+
+
+### J09 — side-by-side confirmation layout
+
+At Jay’s request, the purchase card now sits left of three vertically stacked next-step sections on desktop, with the action below both. Small screens stack the card above the sections. Presentation only; TypeScript and diff checks pass. Visual review remains outstanding.
+
+
+### J09 — verified vertical sections and dark overscroll
+
+Observed the reported three-column layout in Dia despite the updated source CSS. Added an explicit vertical flex modifier, reset obsolete section borders/spacing, and reloaded the page. Visually confirmed the card on the left, three full-width sections stacked on the right, and action underneath. Scoped html/body backgrounds to the confirmation’s #111 and disabled vertical overscroll; upward scrolling showed no white edge. TypeScript and diff checks pass. Mobile/physical trackpad bounce remains unverified.
+
+
+### J09 — viewport spacing
+
+Spread the confirmed purchase layout across the viewport: confirmation at the top, card and vertical next-step sections centered in the remaining space, action near the bottom with safe-area padding. Uses normal-flow grid with a minimum viewport height so small screens can scroll without overlapping content. Verified desktop presentation in Dia; TypeScript and diff checks pass.
+
+
+### J09 — project capability copy
+
+Updated the three confirmation sections to Casting, Confirmations, and Scheduling + messages, with short action-focused descriptions and matching icons. Layout and billing behavior unchanged.
+
+
+### J09 — contain viewport scrolling
+
+Constrained the confirmed purchase screen to a border-box 100dvh scroll container, with its content filling the available inner height instead of separately calculating viewport height. Scoped the document to prevent an additional outer scrollbar. Content can still scroll on small screens when necessary. Desktop screenshot confirms content and action fit; automated scroll gesture verification timed out. Diff checks pass.

@@ -1,6 +1,6 @@
-import { routeEmail } from "../_shared/email-routing.ts";
+import { isStagingEmailProject, routeEmail } from "../_shared/email-routing.ts";
 import type { SupabaseClient } from "npm:@supabase/supabase-js@2.49.8";
-import { approvalURL, emailBody, responseResult, type Delivery, type DeliveryResult } from "./delivery.ts";
+import { approvalURL, emailBody, responseResult, templateSettings, type Delivery, type DeliveryResult } from "./delivery.ts";
 type Dependencies = { db: SupabaseClient; env: (name: string) => string | undefined; send: typeof fetch; jwt: () => Promise<string>; baseURL: () => string };
 export function createHandler({ db, env, send, jwt, baseURL }: Dependencies) { return async (req: Request) => {
   const secret = env("NOTIF_DISPATCH_SECRET")?.trim();
@@ -26,7 +26,7 @@ export function createHandler({ db, env, send, jwt, baseURL }: Dependencies) { r
       const app = await db.from("industry_applications").select("status,version").eq("user_id", row.user_id).single();
       if (app.error) throw new Error("Application lookup failed");
       const event = row.event_kind ?? "approved"; // Compatibility with pre-migration queued approvals.
-      if (!["approved", "needs_information", "submitted"].includes(event)
+      if (!Object.hasOwn(templateSettings, event)
           || app.data.status !== (event === "submitted" ? "pending" : event) || app.data.version !== row.application_version
           || (event !== "approved" && row.channel !== "email")) result = "skipped";
       else if (row.channel === "email") {
@@ -34,10 +34,15 @@ export function createHandler({ db, env, send, jwt, baseURL }: Dependencies) { r
         if (user.error) throw new Error("Account lookup failed");
         if (user.data.user.email !== row.destination) result = "skipped";
         else {
+          // Staging must keep the inbox override, intended-account label and local links.
+          const templateID = isStagingEmailProject(env) ? undefined : env(templateSettings[event])?.trim();
+          const message = templateID
+            ? { to: [row.destination], template: { id: templateID } }
+            : routeEmail(emailBody(row, url), env);
           const response = await send("https://api.resend.com/emails", {
             method: "POST", signal: AbortSignal.timeout(15000),
             headers: { Authorization: `Bearer ${env("RESEND_API_KEY")}`, "Content-Type": "application/json", "Idempotency-Key": `industry-approval/${row.id}` },
-            body: JSON.stringify(routeEmail(emailBody(row, url), env)),
+            body: JSON.stringify(message),
           });
           result = responseResult(response.status);
           if (result !== "sent") failure = `Email provider HTTP ${response.status}`;

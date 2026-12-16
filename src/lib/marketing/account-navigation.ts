@@ -13,7 +13,7 @@ export function marketingAccountAction(state: {
 }): MarketingAccountAction {
   if (!state.signedIn) return { label: "Log in", href: "/login" };
   if (state.industry) {
-    if (!state.approved) return { label: "Account", href: "/talent-buyers/application" };
+    if (!state.approved) return { label: "Account", href: "/industry/application" };
     return { label: "Dashboard", href: "/dashboard", completeSetup: !state.setupComplete };
   }
   return { label: state.setupComplete ? "Dashboard" : "Account", href: state.destination };

@@ -3,7 +3,7 @@ import { getCurrentUserProfile } from "@/lib/auth/session";
 
 export default async function IndustryApprovalEntryPage() {
   const profile = await getCurrentUserProfile();
-  const destination = "/talent-buyers/application";
+  const destination = "/industry/application";
   const webHref = profile ? destination : `/login?next=${encodeURIComponent(destination)}`;
   return <main className="theme-dark theme-product flex min-h-screen items-center justify-center bg-[#0a0a0a] px-6 text-white">
     <section className="w-full max-w-md space-y-6 rounded-3xl border border-white/15 bg-white/5 p-8">

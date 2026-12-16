@@ -12,7 +12,7 @@ test("talent without an industry shell can add one", () => {
   assert.deepEqual(action, {
     kind: "link",
     label: "Apply for industry access",
-    href: "/talent-buyers/application",
+    href: "/industry/application",
   });
 });
 

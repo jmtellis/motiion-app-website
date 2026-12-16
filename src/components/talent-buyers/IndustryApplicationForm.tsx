@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { Clock3, LoaderCircle, Camera, CircleCheck, ArrowLeft, ArrowRight } from "lucide-react";
 import { useSignOut } from "@/hooks/use-sign-out";
-import { submitIndustryApplication, uploadIndustryApplicationPhoto } from "@/app/talent-buyers/application/actions";
+import { submitIndustryApplication, uploadIndustryApplicationPhoto } from "@/app/industry/application/actions";
 import { checkUsernameAvailability } from "@/app/onboarding/actions";
 import { CenteredAuthShell } from "@/components/auth/CenteredAuthShell";
 import { acquisitionSourceOptions } from "@/lib/talent/copy";

@@ -15,7 +15,7 @@ export default async function TalentBuyerOnboardingPage({
   const profile = await requireAuth();
   const db = await createServerSupabaseClient();
   const approval = db ? await db.rpc("has_industry_approval") : null;
-  if (!approval || approval.error || approval.data !== true) redirect("/talent-buyers/application");
+  if (!approval || approval.error || approval.data !== true) redirect("/industry/application");
   const { data: application } = await db!.from("industry_applications").select("full_name,professional_role,organization,contact_email,work_url,status,intro_completed_at,concurrent_projects,project_frequency").eq("user_id", profile.id).maybeSingle();
   const applicationProfile = application ? { ...profile, fullName: application.full_name, customRole: application.professional_role, buyerRole: "other" as const, organizationName: application.organization, organizationWebsite: application.work_url } : profile;
   // Approved applicants use the same atomic completion as iOS. Staff/legacy access

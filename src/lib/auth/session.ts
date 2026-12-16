@@ -36,11 +36,10 @@ export const getCurrentUserProfile = cache(async (): Promise<DashboardProfile | 
   return toDashboardProfile({ ...profile, email: user.email ?? profile.email }, nonTalentProfile);
 });
 
-export async function requireAuth() {
+export async function requireAuth(returnTo?: string) {
   const profile = await getCurrentUserProfile();
   if (!profile) {
-    const headerList = await headers();
-    const pathname = headerList.get("x-pathname") ?? "";
+    const pathname = returnTo ?? (await headers()).get("x-pathname") ?? "";
     if (pathname && pathname.startsWith("/") && !pathname.startsWith("/login")) {
       redirect(`/login?next=${encodeURIComponent(pathname)}`);
     }
@@ -83,7 +82,7 @@ export async function requireHiringAccount() {
   if (getActiveShell(profile) !== "lookingForTalent") redirect(getProfileDestination(profile));
   const supabase = await createServerSupabaseClient();
   const approval = supabase ? await supabase.rpc("has_industry_approval") : null;
-  if (!approval || approval.error || approval.data !== true) redirect("/talent-buyers/application");
+  if (!approval || approval.error || approval.data !== true) redirect("/industry/application");
   return profile;
 }
 

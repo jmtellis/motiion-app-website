@@ -81,7 +81,7 @@ export function getShellMenuAction(profile: ShellProfile): ShellMenuAction | nul
     return {
       kind: "link",
       label: "Apply for industry access",
-      href: "/talent-buyers/application",
+      href: "/industry/application",
     };
   }
   return {

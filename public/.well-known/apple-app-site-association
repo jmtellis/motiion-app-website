@@ -20,7 +20,9 @@
           "/shortlist/*",
           "/t/*",
           "/u/*",
-          "/industry/approved"
+          "/industry/approved",
+          "/industry/application",
+          "/talent-buyers/application"
         ]
       }
     ]

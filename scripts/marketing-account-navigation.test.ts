@@ -4,7 +4,7 @@ import { marketingAccountAction } from "../src/lib/marketing/account-navigation"
 const base = { signedIn: true, industry: true, approved: false, setupComplete: false, destination: "/talent-buyers/onboarding" };
 test("visitors get login; pending industry accounts return to their application", () => {
   assert.deepEqual(marketingAccountAction({ ...base, signedIn: false }), { label: "Log in", href: "/login" });
-  assert.deepEqual(marketingAccountAction(base), { label: "Account", href: "/talent-buyers/application" });
+  assert.deepEqual(marketingAccountAction(base), { label: "Account", href: "/industry/application" });
   assert.equal(marketingAccountAction({ ...base, setupComplete: true }).label, "Account");
 });
 test("approved accounts can finish setup or return directly to the workspace", () => {

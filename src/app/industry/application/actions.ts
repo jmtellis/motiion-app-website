@@ -19,7 +19,7 @@ export async function submitIndustryApplication(details: IndustryApplicationDraf
     p_acquisition_source: details.acquisition_source, p_acquisition_source_detail: details.acquisition_source_detail.trim() || null,
   });
   if (error) return { ok: false, error: ["PGRST202", "42883"].includes(error.code) ? "Applications need a service update. Your draft is saved; please try again shortly." : error.message };
-  revalidatePath("/talent-buyers/application");
+  revalidatePath("/industry/application");
   revalidatePath("/talent-buyers/onboarding");
   return { ok: true };
 }

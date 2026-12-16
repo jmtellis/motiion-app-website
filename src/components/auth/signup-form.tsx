@@ -150,7 +150,7 @@ export function SignupForm({ intro }: { intro: string }) {
     const requestedDestination = searchParams.get("next");
     if (requestedDestination) await rememberLoginReturnPath(requestedDestination);
     startNavigation(() => {
-      router.push(accountType === "lookingForTalent" ? "/talent-buyers/application" : "/onboarding");
+      router.push(accountType === "lookingForTalent" ? "/industry/application" : "/onboarding");
       router.refresh();
     });
     } catch { setError("Couldn’t finish creating your account. Check your connection, then try again or log in if your confirmation email arrived."); }
